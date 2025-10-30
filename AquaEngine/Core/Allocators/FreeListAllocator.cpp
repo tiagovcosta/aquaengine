@@ -74,7 +74,7 @@ void* FreeListAllocator::allocate(size_t size, u8 alignment)
 		return nullptr;
 
 	//If allocations in the remaining memory will be impossible
-	if(best_fit->size - best_fit_total_size <= sizeof(AllocationHeader))
+	if(best_fit->size <= best_fit_total_size + sizeof(AllocationHeader))
 	{
 		//Increase allocation size instead of creating a new FreeBlock
 		best_fit_total_size = best_fit->size;
